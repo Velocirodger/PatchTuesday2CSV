@@ -18,6 +18,14 @@ baseURL = "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability"
 query = f"releaseDate ge {year}-{month:02d}-01T00:00:00Z and releaseDate lt {nextYear}-{nextMonth:02d}-01T00:00:00Z"
 skip = 0
 url = f"{baseURL}?$filter={quote(query)}&offset=0&index=0&$skip={skip}"
+headers = {
+    'Accept': 'application/json'
+}
+vulns = []
+try:
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()  # Raise error if the request fails
+    releaseNote = response.json()
     totalVulns = releaseNote.get("@odata.count")
     vulns.extend(releaseNote.get("value", []))
     skip += 500
