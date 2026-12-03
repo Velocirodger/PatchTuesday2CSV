@@ -18,15 +18,6 @@ baseURL = "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability"
 query = f"releaseDate ge {year}-{month:02d}-01T00:00:00Z and releaseDate lt {nextYear}-{nextMonth:02d}-01T00:00:00Z"
 skip = 0
 url = f"{baseURL}?$filter={quote(query)}&offset=0&index=0&$skip={skip}"
-headers = {
-    'Accept': 'application/json',
-    
-}
-
-vulns = []
-try:
-    response = requests.get(url, headers=headers)
-    releaseNote = response.json()
     totalVulns = releaseNote.get("@odata.count")
     vulns.extend(releaseNote.get("value", []))
     skip += 500
@@ -44,8 +35,8 @@ try:
             csvwriter.writerow(fields)
             csvfile.close()
     #Leaving in case having a json is relevant. Uncomment below for the script also generate a json file.    
-    with open('data.json', 'w') as file:
-        json.dump(releaseNote, file, indent=4)
+    #with open('data.json', 'w') as file:
+    #    json.dump(releaseNote, file, indent=4)
     
     for vuln in vulns:
         results = []
